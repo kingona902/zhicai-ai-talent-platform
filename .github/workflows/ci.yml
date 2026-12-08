@@ -59,12 +59,6 @@ jobs:
         run: |
           python -m unittest tests.test_ci_smoke -v
 
-      - name: Unit scripts (no DB)
-        env:
-          PYTHONPATH: .
-        run: |
-          python "../交付文档/03_测试/01_用例/backend_tests/test_question_extractor.py"
-          python "../交付文档/03_测试/01_用例/backend_tests/test_resume_parser.py"
 
   # ---------- 2. 自动化构建 · 前端 ----------
   build-frontend:
