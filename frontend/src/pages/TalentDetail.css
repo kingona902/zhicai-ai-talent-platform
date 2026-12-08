@@ -1,0 +1,509 @@
+/* 人才数字画像：对象头 + 下划线 tab + 画像三段 */
+.talent-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+
+.talent-hero__avatar {
+  flex: none;
+  margin-top: 2px;
+}
+
+.talent-hero__main {
+  min-width: 0;
+  flex: 1;
+}
+
+.talent-hero__name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.talent-hero__name {
+  font-size: var(--fs-title);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.talent-hero__no {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.talent-hero__meta {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.talent-hero__sep {
+  color: var(--control);
+  font-size: 11px;
+}
+
+.talent-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ---------- Tabs ---------- */
+.talent-detail__tabs {
+  margin-bottom: 20px;
+}
+
+.talent-detail__panel-body {
+  padding-top: 4px;
+}
+
+/* ---------- 画像网格 ---------- */
+.talent-detail__profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.talent-detail__radar-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+.talent-detail__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.talent-detail__legend-line {
+  width: 18px;
+  height: 0;
+  border-top: 2px solid var(--chart-1);
+}
+
+.talent-detail__legend-line--dash {
+  border-top: 1px dashed var(--control);
+}
+
+/* ---------- 标签云 ---------- */
+.tag-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tag-group__label {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.tag-group__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.tag-chip:hover {
+  background: var(--raised);
+}
+
+/* ---------- 三段：优势 / 风险 / 适配 ---------- */
+.talent-detail__insight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.insight-list__item {
+  display: flex;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.insight-list__mark {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 7px;
+}
+
+.insight-list__mark--positive {
+  background: var(--positive);
+}
+
+.insight-list__mark--warning {
+  background: var(--warning);
+}
+
+.fit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fit-row__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.fit-row__name {
+  font-size: 13px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fit-row__score {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------- AI 研判小结 ---------- */
+.talent-detail__summary {
+  padding: 16px;
+}
+
+.talent-detail__summary-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.talent-detail__summary-head svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+}
+
+.talent-detail__summary-text {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--text);
+  max-width: 78em;
+}
+
+/* ---------- 错误 / 骨架 ---------- */
+.talent-detail__skeleton {
+  padding: 8px 0;
+}
+
+.talent-detail__error {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 540px;
+}
+
+.talent-detail__error-title {
+  font-size: var(--fs-section);
+  font-weight: 500;
+}
+
+.talent-detail__error-text {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+
+.talent-detail__inline-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--pill-negative-ink);
+  background: var(--pill-negative-bg);
+  border-radius: var(--radius-control);
+  padding: 8px 10px;
+  margin-bottom: 14px;
+}
+
+.talent-detail__inline-error .link-btn {
+  color: var(--pill-negative-ink);
+  text-decoration: underline;
+}
+
+/* ---------- 培训轨迹 ---------- */
+.talent-detail__growth-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  justify-content: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  margin-top: 8px;
+}
+
+.talent-detail__growth-note {
+  margin-top: 10px;
+}
+
+/* ---------- RAG 问答 ---------- */
+.talent-qa {
+  max-width: 900px;
+}
+
+.talent-qa__ask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.talent-qa__input {
+  flex: 1;
+  height: 36px;
+}
+
+.talent-qa__answer {
+  margin-bottom: 16px;
+}
+
+.talent-qa__answer-label,
+.talent-qa__citations-label {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.talent-qa__answer-text {
+  font-size: 13.5px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.talent-qa__citations-label {
+  margin-bottom: 10px;
+}
+
+.citation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.citation-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+}
+
+.citation-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.citation-card__index {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.citation-card__title {
+  font-size: 12.5px;
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.citation-card__score {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.citation-card__text {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.citation-card__page {
+  margin-top: 6px;
+}
+
+/* ---------- 返回 ---------- */
+.talent-detail__back {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.talent-detail__back .link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1180px) {
+  .talent-detail__insight-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1000px) {
+  .talent-detail__profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .talent-hero {
+    flex-wrap: wrap;
+  }
+  .talent-hero__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .talent-qa__ask {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .talent-qa__input {
+    width: 100%;
+  }
+}
+
+/* ---------- 调整定岗 ---------- */
+.talent-assign {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--raised);
+}
+
+.talent-assign__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.talent-assign__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .talent-assign__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 修正画像 ---------- */
+.talent-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--raised);
+}
+
+.talent-edit__title {
+  font-weight: 600;
+}
+
+.talent-edit__desc {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.talent-edit__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.talent-edit__wide {
+  grid-column: 1 / -1;
+}
+
+.talent-edit__summary {
+  resize: vertical;
+  min-height: 64px;
+  font-family: inherit;
+}
+
+.talent-edit__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.talent-edit__msg {
+  color: var(--danger, #c0392b);
+}
+
+@media (max-width: 900px) {
+  .talent-edit__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,134 @@
+## user_roles
+user_id*->users.id, role_id*->roles.id
+## role_permissions
+role_id*->roles.id, permission_id*->permissions.id
+## user_departments
+user_id*->users.id, dept_id*->departments.id, is_primary*
+## departments
+id*, code*, name*, short_name, parent_id->departments.id, dept_type*, level*, leader_id, leader_name, manager_position_id->positions.id, cost_center, location, headcount*, staff_count*, description, sort_order*, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## positions
+id*, code*, name*, dept_id->departments.id, job_family*, job_category*, level_min*, level_max*, headcount*, incumbent_count*, responsibility, requirement, required_skills, competency_model, education_min*, experience_min*, salary_range, is_key_position*, sort_order*, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## permissions
+id*, code*, name*, resource*, action*, module*, description, is_builtin*, sort_order*, created_at*, updated_at*
+## roles
+id*, code*, name*, description, is_builtin*, data_scope*, sort_order*, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## users
+id*, username*, password_hash*, real_name*, employee_no, email, phone, avatar, gender, title, status*, is_superuser*, dept_id->departments.id, position_id->positions.id, employee_id->employees.id, last_login_at, last_login_ip, login_count*, fail_count*, locked_until, password_updated_at, remark, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## employees
+id*, employee_no*, name*, gender, birth_date, age, phone, email, id_card_masked, avatar, dept_id->departments.id, dept_name, position_id->positions.id, position_name, manager_id, manager_name, work_location, level*, job_family, employment_type*, status*, hire_date, regular_date, leave_date, leave_reason, work_years*, company_years*, previous_company, salary, education*, school, major, performance*, performance_score, potential*, potential_score, nine_box, competency_score, engagement_score, is_key_talent*, is_high_potential*, succession_ready, skills, skill_levels, tags, certificates, languages, project_count*, achievement, summary, self_intro, source*, resume_file_id->resume_files.id, last_assess_at, last_train_at, remark, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## resume_files
+id*, employee_id->employees.id, candidate_name, file_name*, file_path*, file_ext, file_size*, file_md5, source_type*, parse_status*, parse_engine, parsed_content, parsed_json, parse_error, parse_confidence, is_duplicated*, duplicate_of_id, embedding_id, uploaded_by, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## talent_tags
+id*, code*, name*, category*, parent_id->talent_tags.id, level*, color, description, is_ai_generated*, use_count*, created_at*, updated_at*
+## employee_tags
+id*, employee_id*->employees.id, tag_id*->talent_tags.id, weight*, source*, confidence, created_at*, updated_at*
+## talent_profiles
+id*, employee_id*->employees.id, professional_score*, skill_score*, management_score*, communication_score*, innovation_score*, execution_score*, learning_score*, digital_score*, ethics_score*, overall_score*, dimension_json, strengths, weaknesses, fit_positions, develop_suggestion, summary, embedding_id, embedding_text, model_version, version*, created_at*, updated_at*
+## assessments
+id*, code*, name*, category*, description, target_levels, target_positions, dimensions, question_count*, total_score*, duration_minutes*, pass_score*, is_adaptive*, ai_prompt, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## questions
+id*, code, question_type*, category*, dimension*, difficulty*, stem*, options, answer, answer_analysis, score*, time_limit_seconds, knowledge_point, position_ids, tags, is_bank*, use_count*, correct_rate, attachment, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## question_options
+id*, question_id*->questions.id, option_key*, option_text*, is_correct*, score*, sort_order*, selected_count*, created_at*, updated_at*
+## assessment_papers
+id*, code*, name*, assessment_id->assessments.id, paper_type*, target_level, target_position_id->positions.id, question_count*, total_score*, duration_minutes*, pass_score*, difficulty_ratio, description, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## paper_questions
+id*, paper_id*->assessment_papers.id, question_id*->questions.id, sort_order*, score*, section, created_at*, updated_at*
+## assessment_tasks
+id*, task_no*, assessment_id*->assessments.id, paper_id->assessment_papers.id, employee_id->employees.id, employee_name, dept_id->departments.id, dept_name, position_id, assignee_id, assignee_name, status*, run_status*, start_time, deadline, submitted_at, duration_seconds, total_score, correct_count*, wrong_count*, is_passed, cheat_flag*, retry_count*, agent_run_id, remark, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## answers
+id*, task_id*->assessment_tasks.id, question_id*->questions.id, employee_id, user_answer, is_correct, score*, full_score*, answer_time_seconds, dimension, ai_comment, is_graded*, created_at*, updated_at*
+## assessment_reports
+id*, task_id*->assessment_tasks.id, assessment_id, employee_id->employees.id, employee_name, dept_id, dept_name, total_score*, full_score*, score_rate*, grade, rank, rank_total, percentile, dimension_scores, radar_json, strengths, weaknesses, ai_summary, ai_suggestion, fit_positions, train_suggestions, is_ai_generated*, report_url, agent_run_id, created_at*, updated_at*
+## job_requirements
+id*, code*, title*, dept_id->departments.id, dept_name, position_id->positions.id, position_name, job_family, level, headcount*, hired_count*, description, responsibility, requirement, required_skills, preferred_skills, competency_model, education_min*, experience_min*, major_preferred, salary_min, salary_max, work_location, urgency*, status*, publish_date, deadline, applicant_count*, matched_count*, owner_id, owner_name, hiring_reason, job_purpose, embedding_id, is_key_position*, remark, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## job_requirement_skills
+id*, requirement_id*->job_requirements.id, skill_name*, skill_category*, level_required*, weight*, is_must*, description, created_at*, updated_at*
+## match_tasks
+id*, task_no*, requirement_id*->job_requirements.id, requirement_title, dept_id, match_type*, scope_json, hard_filter*, top_k*, status*, progress*, candidate_total*, matched_total*, started_at, finished_at, duration_ms, error_message, agent_run_id, operator_id, operator_name, remark, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## match_results
+id*, task_id->match_tasks.id, requirement_id*->job_requirements.id, employee_id*->employees.id, employee_name, dept_id, dept_name, position_name, level, total_score*, rank, similarity, dimension_scores, skill_match_score, experience_match_score, education_match_score, potential_match_score, hard_filter_passed*, hard_filter_detail, matched_skills, missing_skills, strengths, gaps, reason, suggestion, status*, is_favorite*, is_ai_explained*, reviewed_by, reviewed_at, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## match_feedbacks
+id*, result_id->match_results.id, requirement_id, employee_id, action*, rating, comment, operator_id, created_at*, updated_at*
+## courses
+id*, code*, title*, subtitle, category*, course_type*, difficulty*, description, objective, outline, cover_url, lecturer, lecturer_title, duration_minutes*, chapter_count*, credit*, related_skills, target_levels, dimension, enroll_count*, complete_count*, avg_score, rating, is_recommended*, is_mandatory*, publish_date, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## course_chapters
+id*, course_id*->courses.id, title*, sort_order*, duration_minutes*, resource_type*, resource_url, content, is_free*, created_at*, updated_at*
+## learning_plans
+id*, code*, title*, plan_type*, employee_id->employees.id, employee_name, dept_id->departments.id, dept_name, position_id, source*, purpose, gap_analysis, start_date, end_date, total_courses*, finished_courses*, total_minutes*, learned_minutes*, progress*, status*, agent_run_id, ai_suggestion, remark, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## learning_tasks
+id*, task_no*, plan_id->learning_plans.id, course_id*->courses.id, course_title, employee_id->employees.id, employee_name, dept_id, sort_order*, priority*, status*, run_status*, start_date, deadline, completed_at, required_minutes*, learned_minutes*, progress*, is_mandatory*, exam_required*, remind_count*, remark, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## learning_records
+id*, employee_id->employees.id, employee_name, dept_id, dept_name, course_id->courses.id, course_title, task_id, chapter_id, study_date, start_time, end_time, duration_minutes*, progress_before, progress_after, is_completed*, score, device, is_valid*, invalid_reason, created_at*, updated_at*
+## exams
+id*, code*, title*, course_id->courses.id, paper_id->assessment_papers.id, exam_type*, question_count*, total_score*, pass_score*, duration_minutes*, max_attempts*, start_time, end_time, participant_count*, pass_count*, pass_rate, avg_score, description, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## exam_records
+id*, exam_id*->exams.id, exam_title, course_id, course_title, employee_id->employees.id, employee_name, dept_id, dept_name, attempt_no*, score*, full_score*, is_passed*, exam_time, duration_seconds, wrong_questions, certificate_no, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## knowledge_bases
+id*, code*, name*, kb_type*, description, cover_url, visibility*, allowed_roles, allowed_dept_ids, chunk_size*, chunk_overlap*, embedding_model, embedding_dim*, top_k*, score_threshold*, rerank_enabled*, milvus_collection, dify_kb_id, retrieval_mode*, doc_count*, chunk_count*, hit_count*, owner_id, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## knowledge_docs
+id*, kb_id*->knowledge_bases.id, doc_no*, title*, doc_type*, category, doc_code, version*, content, summary, keywords, file_path, file_size*, file_md5, word_count*, chunk_count*, visibility*, allowed_roles, dept_id->departments.id, effective_date, expire_date, is_latest*, parse_status*, index_status*, hit_count*, author, tags, sort_order*, status*, uploader_id, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## doc_chunks
+id*, doc_id*->knowledge_docs.id, kb_id*->knowledge_bases.id, chunk_index*, content*, char_count*, token_count, section_title, vector_id, vector_dim*, embedding_model, vector_norm, keywords, meta_json, is_indexed*, hit_count*, created_at*, updated_at*
+## chat_sessions
+id*, session_id*, title, scene*, user_id->users.id, employee_id, kb_ids, kb_id, agent_run_id, dify_conversation_id, message_count*, total_tokens*, memory_json, is_pinned*, is_satisfied, status*, last_message_at, ip_address, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## chat_messages
+id*, session_id*->chat_sessions.id, session_biz_id, role*, content*, content_type*, model_name, prompt_tokens*, completion_tokens*, total_tokens*, latency_ms, retrieval_count*, is_stream*, is_error*, error_message, chart_json, data_json, feedback, agent_step_id, created_at*, updated_at*
+## chat_citations
+id*, message_id*->chat_messages.id, session_id, chunk_id->doc_chunks.id, doc_id->knowledge_docs.id, kb_id, doc_title, doc_no, chunk_index, snippet, score, rank, source_type*, created_at*, updated_at*
+## agent_runs
+id*, run_no*, agent_type*, agent_name, title, scene, trigger_type*, status*, progress*, current_node, input_json, output_json, state_json, memory_json, error_message, error_node, retry_count*, max_retries*, need_human*, human_approved, approved_by, approved_at, step_count*, llm_call_count*, total_tokens*, duration_ms, started_at, finished_at, user_id->users.id, user_name, model_name, trace_id, biz_type, biz_id, remark, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## agent_steps
+id*, run_id*->agent_runs.id, step_index*, node_name*, node_type*, title, status*, input_json, output_json, thought, tool_name, skill_code, prompt_tokens*, completion_tokens*, total_tokens*, latency_ms, retry_index*, error_message, started_at, finished_at, created_at*, updated_at*
+## skill_defs
+id*, code*, name*, category*, description, input_schema, output_schema, params_json, impl_type*, impl_ref, trigger_types, prompt_code, timeout_seconds*, retry_policy, version*, is_builtin*, is_reusable*, call_count*, success_count*, avg_latency_ms, doc_url, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## skill_flows
+id*, code*, name*, description, trigger_type*, cron_expr, event_key, nodes_json, edges_json, variables_json, canvas_json, version*, node_count*, run_count*, dify_workflow_id, owner_id, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## skill_flow_nodes
+id*, flow_id*->skill_flows.id, node_key*, node_type*, name, skill_id->skill_defs.id, skill_code, sort_order*, position_x, position_y, params_json, condition_json, next_nodes, retry_policy, created_at*, updated_at*
+## skill_flow_runs
+id*, run_no*, flow_id*->skill_flows.id, flow_name, status*, trigger_type*, input_json, output_json, node_results, error_message, step_count*, duration_ms, started_at, finished_at, operator_id, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## prompt_templates
+id*, code*, name*, scene*, agent_type, content*, variables, model_name, temperature*, max_tokens*, version*, is_active*, is_system*, usage_count*, avg_latency_ms, avg_rating, ab_group, dify_prompt_id, description, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## model_configs
+id*, code*, name*, provider*, model_name*, base_url, api_key_masked, api_key_env, model_type*, capability, temperature*, max_tokens*, context_window, timeout_seconds*, max_retries*, fallback_code, weight*, priority*, input_price, output_price, call_count*, fail_count*, avg_latency_ms, is_default*, is_available*, extra_json, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## ai_call_logs
+id*, call_type*, scene, provider, model_name, prompt_template_id, agent_run_id, session_id, user_id, request_json, response_text, prompt_tokens*, completion_tokens*, total_tokens*, latency_ms, cost, status*, error_code, error_message, retry_index*, is_fallback*, trace_id, ip_address, created_at*, updated_at*
+## dify_apps
+id*, code*, name*, app_type*, mode*, description, dify_app_id, api_key_masked, api_endpoint, model_config_id, prompt_template_id, kb_ids, agent_type, icon, is_published*, publish_version, call_count*, success_rate, avg_latency_ms, last_call_at, config_json, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## dify_kb_bindings
+id*, app_id->dify_apps.id, kb_id*->knowledge_bases.id, kb_name, dify_kb_id*, dify_dataset_name, milvus_collection, embedding_model, sync_status*, last_sync_at, doc_count*, config_json, created_at*, updated_at*
+## operation_logs
+id*, trace_id, user_id, user_name, real_name, dept_id, module*, action*, operation, method, path, query_params, request_body, response_code, http_status, ip_address, user_agent, duration_ms, success*, error_message, created_at*, updated_at*
+## audit_logs
+id*, audit_no, operator_id, operator_name, action*, entity_type, entity_id, entity_name, module, before_json, after_json, diff_json, reason, ip_address, risk_level*, success*, trace_id, created_at*, updated_at*
+## login_logs
+id*, user_id, username, login_type*, success*, fail_reason, ip_address, ip_location, user_agent, device, login_at, created_at*, updated_at*
+## notifications
+id*, user_id->users.id, receiver_name, dept_id, notify_type*, level*, title*, content, biz_type, biz_id, action_url, channel*, is_read*, read_at, is_sent*, sent_at, sender_id, expire_at, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## export_jobs
+id*, job_no*, name*, export_type*, biz_type*, query_json, columns_json, template_id, status*, progress*, row_count*, file_name, file_path, file_size*, download_url, download_count*, error_message, started_at, finished_at, expire_at, user_id, user_name, ai_summary, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## system_configs
+id*, config_key*, config_value, value_type*, config_group*, name*, description, default_value, options_json, is_builtin*, is_public*, is_secret*, sort_order*, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## report_templates
+id*, code*, name*, template_type*, description, sections_json, ai_prompt, doc_template_path, output_format*, use_count*, is_builtin*, status*, created_by, updated_by, created_at*, updated_at*, is_deleted*
+## dim_department
+id*, dept_key*, dept_code, dept_name*, parent_key, parent_name, level*, dept_type, leader_name, headcount*, location, cost_center, version*, is_current*, valid_from, valid_to, created_at*, updated_at*
+## dim_position
+id*, position_key*, position_code, position_name*, dept_key, dept_name, job_family, job_category, level_min, level_max, is_key_position*, version*, is_current*, valid_from, valid_to, created_at*, updated_at*
+## dim_employee
+id*, employee_key*, employee_id, employee_name, gender, age_group, education, level, dept_key, dept_name, position_key, position_name, job_family, performance, potential, company_years, is_key_talent*, skills_snapshot, stat_month*, stat_date, created_at*, updated_at*
+## dim_date
+id*, date_key*, full_date, stat_year, stat_quarter, stat_month, stat_month_num, stat_week, day_of_week, is_workday*, year_month_label, created_at*, updated_at*
+## fact_talent_metric
+id*, stat_month*, stat_date, dept_key, dept_name, metric_scope*, metric_type*, headcount*, in_count*, out_count*, net_growth*, turnover_rate, avg_age, avg_company_years, bachelor_ratio, master_ratio, key_talent_count*, high_potential_count*, promotion_count*, female_ratio, avg_performance_score, metric_value, extra_json, data_source*, created_at*, updated_at*
+## fact_assessment_score
+id*, stat_month*, stat_date, task_id, assessment_id, assessment_name, assessment_category, employee_key, employee_id, employee_name, dept_key, dept_name, position_name, level, total_score*, full_score*, score_rate, grade, is_passed*, rank, dimension_scores, duration_minutes, created_at*, updated_at*
+## fact_learning_progress
+id*, stat_month*, stat_date, employee_key, employee_id, employee_name, dept_key, dept_name, course_id, course_title, course_category, plan_id, learned_minutes*, required_minutes*, progress*, is_completed*, exam_score, is_passed, complete_rate, learner_count*, completed_count*, created_at*, updated_at*
+## fact_talent_flow
+id*, stat_month*, stat_date, flow_type*, employee_key, employee_id, employee_name, level, gender, education, dept_key, dept_name, from_dept_key, from_dept_name, to_dept_key, to_dept_name, position_name, flow_count*, is_key_talent*, is_regretted*, reason, turn_over_years, performance, source*, created_at*, updated_at*
+## fact_recruit_funnel
+id*, stat_month*, stat_date, requirement_key*, requirement_title, dept_key, dept_name, headcount*, applied_count*, matched_count*, interviewed_count*, offered_count*, hired_count*, avg_match_score, avg_days_to_fill, conversion_rate, created_at*, updated_at*
+## agg_kpi_daily
+id*, stat_date*, stat_month, kpi_code*, kpi_name*, kpi_group, kpi_value*, unit, compare_value, change_rate, trend_json, is_alert*, alert_message, created_at*, updated_at*

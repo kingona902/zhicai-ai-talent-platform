@@ -1,0 +1,1272 @@
+﻿### user_roles
+  user_id: int (req)
+  role_id: int (req)
+### role_permissions
+  role_id: int (req)
+  permission_id: int (req)
+### user_departments
+  user_id: int (req)
+  dept_id: int (req)
+  is_primary: bool (req)
+### departments
+  id: int (req)
+  code: str64 (req)
+  name: str128 (req)
+  short_name: str64
+  parent_id: int
+  dept_type: str32 (req)
+  level: int (req)
+  leader_id: int
+  leader_name: str64
+  manager_position_id: int
+  cost_center: str64
+  location: str128
+  headcount: int (req)
+  staff_count: int (req)
+  description: str
+  sort_order: int (req)
+  status: str16 (req)
+### positions
+  id: int (req)
+  code: str64 (req)
+  name: str128 (req)
+  dept_id: int
+  job_family: str64 (req)
+  job_category: str64 (req)
+  level_min: str8 (req)
+  level_max: str8 (req)
+  headcount: int (req)
+  incumbent_count: int (req)
+  responsibility: str
+  requirement: str
+  required_skills: str
+  competency_model: str
+  education_min: str32 (req)
+  experience_min: int (req)
+  salary_range: str64
+  is_key_position: bool (req)
+  sort_order: int (req)
+  status: str16 (req)
+### permissions
+  id: int (req)
+  code: str64 (req)
+  name: str64 (req)
+  resource: str32 (req)
+  action: str32 (req)
+  module: str32 (req)
+  description: str255
+  is_builtin: bool (req)
+  sort_order: int (req)
+### roles
+  id: int (req)
+  code: str64 (req)
+  name: str64 (req)
+  description: str255
+  is_builtin: bool (req)
+  data_scope: str16 (req)
+  sort_order: int (req)
+  status: str16 (req)
+### users
+  id: int (req)
+  username: str64 (req)
+  password_hash: str255 (req)
+  real_name: str64 (req)
+  employee_no: str64
+  email: str128
+  phone: str32
+  avatar: str255
+  gender: str8
+  title: str64
+  status: str16 (req)
+  is_superuser: bool (req)
+  dept_id: int
+  position_id: int
+  employee_id: int
+  last_login_at: dt
+  last_login_ip: str64
+  login_count: int (req)
+  fail_count: int (req)
+  locked_until: dt
+  password_updated_at: dt
+  remark: str500
+### employees
+  id: int (req)
+  employee_no: str64 (req)
+  name: str64 (req)
+  gender: str8
+  birth_date: date
+  age: int
+  phone: str32
+  email: str128
+  id_card_masked: str64
+  avatar: str255
+  dept_id: int
+  dept_name: str128
+  position_id: int
+  position_name: str128
+  manager_id: int
+  manager_name: str64
+  work_location: str128
+  level: str8 (req)
+  job_family: str64
+  employment_type: str32 (req)
+  status: str16 (req)
+  hire_date: date
+  regular_date: date
+  leave_date: date
+  leave_reason: str255
+  work_years: float (req)
+  company_years: float (req)
+  previous_company: str128
+  salary: float
+  education: str32 (req)
+  school: str128
+  major: str128
+  performance: str8 (req)
+  performance_score: float
+  potential: str16 (req)
+  potential_score: float
+  nine_box: str32
+  competency_score: float
+  engagement_score: float
+  is_key_talent: bool (req)
+  is_high_potential: bool (req)
+  succession_ready: str32
+  skills: JSON
+  skill_levels: JSON
+  tags: JSON
+  certificates: JSON
+  languages: JSON
+  project_count: int (req)
+  achievement: str
+  summary: str
+  self_intro: str
+  source: str32 (req)
+  resume_file_id: int
+  last_assess_at: dt
+  last_train_at: dt
+  remark: str500
+### resume_files
+  id: int (req)
+  employee_id: int
+  candidate_name: str64
+  file_name: str255 (req)
+  file_path: str500 (req)
+  file_ext: str16
+  file_size: int (req)
+  file_md5: str64
+  source_type: str32 (req)
+  parse_status: str16 (req)
+  parse_engine: str64
+  parsed_content: str
+  parsed_json: JSON
+  parse_error: str500
+  parse_confidence: float
+  is_duplicated: bool (req)
+  duplicate_of_id: int
+  embedding_id: str128
+  uploaded_by: int
+### talent_tags
+  id: int (req)
+  code: str64 (req)
+  name: str64 (req)
+  category: str32 (req)
+  parent_id: int
+  level: int (req)
+  color: str16
+  description: str255
+  is_ai_generated: bool (req)
+  use_count: int (req)
+### employee_tags
+  id: int (req)
+  employee_id: int (req)
+  tag_id: int (req)
+  weight: float (req)
+  source: str32 (req)
+  confidence: float
+### talent_profiles
+  id: int (req)
+  employee_id: int (req)
+  professional_score: float (req)
+  skill_score: float (req)
+  management_score: float (req)
+  communication_score: float (req)
+  innovation_score: float (req)
+  execution_score: float (req)
+  learning_score: float (req)
+  digital_score: float (req)
+  ethics_score: float (req)
+  overall_score: float (req)
+  dimension_json: JSON
+  strengths: JSON
+  weaknesses: JSON
+  fit_positions: JSON
+  develop_suggestion: str
+  summary: str
+  embedding_id: str128
+  embedding_text: str
+  model_version: str32
+  version: int (req)
+### assessments
+  id: int (req)
+  code: str64 (req)
+  name: str128 (req)
+  category: str32 (req)
+  description: str
+  target_levels: JSON
+  target_positions: JSON
+  dimensions: JSON
+  question_count: int (req)
+  total_score: float (req)
+  duration_minutes: int (req)
+  pass_score: float (req)
+  is_adaptive: bool (req)
+  ai_prompt: str
+  status: str16 (req)
+### questions
+  id: int (req)
+  code: str64
+  question_type: str16 (req)
+  category: str32 (req)
+  dimension: str32 (req)
+  difficulty: str16 (req)
+  stem: str (req)
+  options: JSON
+  answer: str
+  answer_analysis: str
+  score: float (req)
+  time_limit_seconds: int
+  knowledge_point: str255
+  position_ids: JSON
+  tags: JSON
+  is_bank: bool (req)
+  use_count: int (req)
+  correct_rate: float
+  attachment: str255
+  status: str16 (req)
+### question_options
+  id: int (req)
+  question_id: int (req)
+  option_key: str8 (req)
+  option_text: str (req)
+  is_correct: bool (req)
+  score: float (req)
+  sort_order: int (req)
+  selected_count: int (req)
+### assessment_papers
+  id: int (req)
+  code: str64 (req)
+  name: str128 (req)
+  assessment_id: int
+  paper_type: str16 (req)
+  target_level: str8
+  target_position_id: int
+  question_count: int (req)
+  total_score: float (req)
+  duration_minutes: int (req)
+  pass_score: float (req)
+  difficulty_ratio: JSON
+  description: str
+  status: str16 (req)
+### paper_questions
+  id: int (req)
+  paper_id: int (req)
+  question_id: int (req)
+  sort_order: int (req)
+  score: float (req)
+  section: str64
+### assessment_tasks
+  id: int (req)
+  task_no: str64 (req)
+  assessment_id: int (req)
+  paper_id: int
+  employee_id: int
+  employee_name: str64
+  dept_id: int
+  dept_name: str128
+  position_id: int
+  assignee_id: int
+  assignee_name: str64
+  status: str16 (req)
+  run_status: str16 (req)
+  start_time: dt
+  deadline: dt
+  submitted_at: dt
+  duration_seconds: int
+  total_score: float
+  correct_count: int (req)
+  wrong_count: int (req)
+  is_passed: bool
+  cheat_flag: bool (req)
+  retry_count: int (req)
+  agent_run_id: int
+  remark: str500
+### answers
+  id: int (req)
+  task_id: int (req)
+  question_id: int (req)
+  employee_id: int
+  user_answer: str
+  is_correct: bool
+  score: float (req)
+  full_score: float (req)
+  answer_time_seconds: int
+  dimension: str32
+  ai_comment: str
+  is_graded: bool (req)
+### assessment_reports
+  id: int (req)
+  task_id: int (req)
+  assessment_id: int
+  employee_id: int
+  employee_name: str64
+  dept_id: int
+  dept_name: str128
+  total_score: float (req)
+  full_score: float (req)
+  score_rate: float (req)
+  grade: str8
+  rank: int
+  rank_total: int
+  percentile: float
+  dimension_scores: JSON
+  radar_json: JSON
+  strengths: JSON
+  weaknesses: JSON
+  ai_summary: str
+  ai_suggestion: str
+  fit_positions: JSON
+  train_suggestions: JSON
+  is_ai_generated: bool (req)
+  report_url: str255
+  agent_run_id: int
+### job_requirements
+  id: int (req)
+  code: str64 (req)
+  title: str128 (req)
+  dept_id: int
+  dept_name: str128
+  position_id: int
+  position_name: str128
+  job_family: str64
+  level: str8
+  headcount: int (req)
+  hired_count: int (req)
+  description: str
+  responsibility: str
+  requirement: str
+  required_skills: JSON
+  preferred_skills: JSON
+  competency_model: JSON
+  education_min: str32 (req)
+  experience_min: int (req)
+  major_preferred: JSON
+  salary_min: float
+  salary_max: float
+  work_location: str128
+  urgency: str16 (req)
+  status: str16 (req)
+  publish_date: dt
+  deadline: dt
+  applicant_count: int (req)
+  matched_count: int (req)
+  owner_id: int
+  owner_name: str64
+  hiring_reason: str255
+  job_purpose: str
+  embedding_id: str128
+  is_key_position: bool (req)
+  remark: str500
+### job_requirement_skills
+  id: int (req)
+  requirement_id: int (req)
+  skill_name: str64 (req)
+  skill_category: str32 (req)
+  level_required: int (req)
+  weight: float (req)
+  is_must: bool (req)
+  description: str255
+### match_tasks
+  id: int (req)
+  task_no: str64 (req)
+  requirement_id: int (req)
+  requirement_title: str128
+  dept_id: int
+  match_type: str16 (req)
+  scope_json: JSON
+  hard_filter: bool (req)
+  top_k: int (req)
+  status: str16 (req)
+  progress: int (req)
+  candidate_total: int (req)
+  matched_total: int (req)
+  started_at: dt
+  finished_at: dt
+  duration_ms: int
+  error_message: str500
+  agent_run_id: int
+  operator_id: int
+  operator_name: str64
+  remark: str500
+### match_results
+  id: int (req)
+  task_id: int
+  requirement_id: int (req)
+  employee_id: int (req)
+  employee_name: str64
+  dept_id: int
+  dept_name: str128
+  position_name: str128
+  level: str8
+  total_score: float (req)
+  rank: int
+  similarity: float
+  dimension_scores: JSON
+  skill_match_score: float
+  experience_match_score: float
+  education_match_score: float
+  potential_match_score: float
+  hard_filter_passed: bool (req)
+  hard_filter_detail: JSON
+  matched_skills: JSON
+  missing_skills: JSON
+  strengths: JSON
+  gaps: JSON
+  reason: str
+  suggestion: str
+  status: str16 (req)
+  is_favorite: bool (req)
+  is_ai_explained: bool (req)
+  reviewed_by: int
+  reviewed_at: dt
+### match_feedbacks
+  id: int (req)
+  result_id: int
+  requirement_id: int
+  employee_id: int
+  action: str32 (req)
+  rating: int
+  comment: str
+  operator_id: int
+### courses
+  id: int (req)
+  code: str64 (req)
+  title: str128 (req)
+  subtitle: str255
+  category: str32 (req)
+  course_type: str16 (req)
+  difficulty: str16 (req)
+  description: str
+  objective: str
+  outline: JSON
+  cover_url: str255
+  lecturer: str64
+  lecturer_title: str128
+  duration_minutes: int (req)
+  chapter_count: int (req)
+  credit: float (req)
+  related_skills: JSON
+  target_levels: JSON
+  dimension: str32
+  enroll_count: int (req)
+  complete_count: int (req)
+  avg_score: float
+  rating: float
+  is_recommended: bool (req)
+  is_mandatory: bool (req)
+  publish_date: date
+  status: str16 (req)
+### course_chapters
+  id: int (req)
+  course_id: int (req)
+  title: str128 (req)
+  sort_order: int (req)
+  duration_minutes: int (req)
+  resource_type: str16 (req)
+  resource_url: str255
+  content: str
+  is_free: bool (req)
+### learning_plans
+  id: int (req)
+  code: str64 (req)
+  title: str128 (req)
+  plan_type: str16 (req)
+  employee_id: int
+  employee_name: str64
+  dept_id: int
+  dept_name: str128
+  position_id: int
+  source: str32 (req)
+  purpose: str
+  gap_analysis: JSON
+  start_date: date
+  end_date: date
+  total_courses: int (req)
+  finished_courses: int (req)
+  total_minutes: int (req)
+  learned_minutes: int (req)
+  progress: int (req)
+  status: str16 (req)
+  agent_run_id: int
+  ai_suggestion: str
+  remark: str500
+### learning_tasks
+  id: int (req)
+  task_no: str64 (req)
+  plan_id: int
+  course_id: int (req)
+  course_title: str128
+  employee_id: int
+  employee_name: str64
+  dept_id: int
+  sort_order: int (req)
+  priority: str16 (req)
+  status: str16 (req)
+  run_status: str16 (req)
+  start_date: date
+  deadline: date
+  completed_at: dt
+  required_minutes: int (req)
+  learned_minutes: int (req)
+  progress: int (req)
+  is_mandatory: bool (req)
+  exam_required: bool (req)
+  remind_count: int (req)
+  remark: str500
+### learning_records
+  id: int (req)
+  employee_id: int
+  employee_name: str64
+  dept_id: int
+  dept_name: str128
+  course_id: int
+  course_title: str128
+  task_id: int
+  chapter_id: int
+  study_date: date
+  start_time: dt
+  end_time: dt
+  duration_minutes: int (req)
+  progress_before: int
+  progress_after: int
+  is_completed: bool (req)
+  score: float
+  device: str32
+  is_valid: bool (req)
+  invalid_reason: str255
+### exams
+  id: int (req)
+  code: str64 (req)
+  title: str128 (req)
+  course_id: int
+  paper_id: int
+  exam_type: str16 (req)
+  question_count: int (req)
+  total_score: float (req)
+  pass_score: float (req)
+  duration_minutes: int (req)
+  max_attempts: int (req)
+  start_time: dt
+  end_time: dt
+  participant_count: int (req)
+  pass_count: int (req)
+  pass_rate: float
+  avg_score: float
+  description: str
+  status: str16 (req)
+### exam_records
+  id: int (req)
+  exam_id: int (req)
+  exam_title: str128
+  course_id: int
+  course_title: str128
+  employee_id: int
+  employee_name: str64
+  dept_id: int
+  dept_name: str128
+  attempt_no: int (req)
+  score: float (req)
+  full_score: float (req)
+  is_passed: bool (req)
+  exam_time: dt
+  duration_seconds: int
+  wrong_questions: JSON
+  certificate_no: str64
+### knowledge_bases
+  id: int (req)
+  code: str64 (req)
+  name: str128 (req)
+  kb_type: str32 (req)
+  description: str
+  cover_url: str255
+  visibility: str16 (req)
+  allowed_roles: JSON
+  allowed_dept_ids: JSON
+  chunk_size: int (req)
+  chunk_overlap: int (req)
+  embedding_model: str64
+  embedding_dim: int (req)
+  top_k: int (req)
+  score_threshold: float (req)
+  rerank_enabled: bool (req)
+  milvus_collection: str128
+  dify_kb_id: str128
+  retrieval_mode: str16 (req)
+  doc_count: int (req)
+  chunk_count: int (req)
+  hit_count: int (req)
+  owner_id: int
+  status: str16 (req)
+### knowledge_docs
+  id: int (req)
+  kb_id: int (req)
+  doc_no: str64 (req)
+  title: str255 (req)
+  doc_type: str16 (req)
+  category: str64
+  doc_code: str64
+  version: str16 (req)
+  content: str
+  summary: str
+  keywords: JSON
+  file_path: str500
+  file_size: int (req)
+  file_md5: str64
+  word_count: int (req)
+  chunk_count: int (req)
+  visibility: str16 (req)
+  allowed_roles: JSON
+  dept_id: int
+  effective_date: dt
+  expire_date: dt
+  is_latest: bool (req)
+  parse_status: str16 (req)
+  index_status: str16 (req)
+  hit_count: int (req)
+  author: str64
+  tags: JSON
+  sort_order: int (req)
+  status: str16 (req)
+  uploader_id: int
+### doc_chunks
+  id: int (req)
+  doc_id: int (req)
+  kb_id: int (req)
+  chunk_index: int (req)
+  content: str (req)
+  char_count: int (req)
+  token_count: int
+  section_title: str255
+  vector_id: str128
+  vector_dim: int (req)
+  embedding_model: str64
+  vector_norm: float
+  keywords: JSON
+  meta_json: JSON
+  is_indexed: bool (req)
+  hit_count: int (req)
+### chat_sessions
+  id: int (req)
+  session_id: str64 (req)
+  title: str255
+  scene: str32 (req)
+  user_id: int
+  employee_id: int
+  kb_ids: JSON
+  kb_id: int
+  agent_run_id: int
+  dify_conversation_id: str128
+  message_count: int (req)
+  total_tokens: int (req)
+  memory_json: JSON
+  is_pinned: bool (req)
+  is_satisfied: bool
+  status: str16 (req)
+  last_message_at: dt
+  ip_address: str64
+### chat_messages
+  id: int (req)
+  session_id: int (req)
+  session_biz_id: str64
+  role: str16 (req)
+  content: str (req)
+  content_type: str16 (req)
+  model_name: str64
+  prompt_tokens: int (req)
+  completion_tokens: int (req)
+  total_tokens: int (req)
+  latency_ms: int
+  retrieval_count: int (req)
+  is_stream: bool (req)
+  is_error: bool (req)
+  error_message: str500
+  chart_json: JSON
+  data_json: JSON
+  feedback: str16
+  agent_step_id: int
+### chat_citations
+  id: int (req)
+  message_id: int (req)
+  session_id: int
+  chunk_id: int
+  doc_id: int
+  kb_id: int
+  doc_title: str255
+  doc_no: str64
+  chunk_index: int
+  snippet: str
+  score: float
+  rank: int
+  source_type: str16 (req)
+### agent_runs
+  id: int (req)
+  run_no: str64 (req)
+  agent_type: str32 (req)
+  agent_name: str64
+  title: str255
+  scene: str64
+  trigger_type: str16 (req)
+  status: str16 (req)
+  progress: int (req)
+  current_node: str64
+  input_json: JSON
+  output_json: JSON
+  state_json: JSON
+  memory_json: JSON
+  error_message: str
+  error_node: str64
+  retry_count: int (req)
+  max_retries: int (req)
+  need_human: bool (req)
+  human_approved: bool
+  approved_by: int
+  approved_at: dt
+  step_count: int (req)
+  llm_call_count: int (req)
+  total_tokens: int (req)
+  duration_ms: int
+  started_at: dt
+  finished_at: dt
+  user_id: int
+  user_name: str64
+  model_name: str64
+  trace_id: str64
+  biz_type: str32
+  biz_id: int
+  remark: str500
+### agent_steps
+  id: int (req)
+  run_id: int (req)
+  step_index: int (req)
+  node_name: str64 (req)
+  node_type: str32 (req)
+  title: str255
+  status: str16 (req)
+  input_json: JSON
+  output_json: JSON
+  thought: str
+  tool_name: str64
+  skill_code: str64
+  prompt_tokens: int (req)
+  completion_tokens: int (req)
+  total_tokens: int (req)
+  latency_ms: int
+  retry_index: int (req)
+  error_message: str
+  started_at: dt
+  finished_at: dt
+### skill_defs
+  id: int (req)
+  code: str64 (req)
+  name: str64 (req)
+  category: str32 (req)
+  description: str
+  input_schema: JSON
+  output_schema: JSON
+  params_json: JSON
+  impl_type: str16 (req)
+  impl_ref: str255
+  trigger_types: JSON
+  prompt_code: str64
+  timeout_seconds: int (req)
+  retry_policy: JSON
+  version: str16 (req)
+  is_builtin: bool (req)
+  is_reusable: bool (req)
+  call_count: int (req)
+  success_count: int (req)
+  avg_latency_ms: float
+  doc_url: str255
+  status: str16 (req)
+### skill_flows
+  id: int (req)
+  code: str64 (req)
+  name: str128 (req)
+  description: str
+  trigger_type: str16 (req)
+  cron_expr: str64
+  event_key: str64
+  nodes_json: JSON
+  edges_json: JSON
+  variables_json: JSON
+  canvas_json: JSON
+  version: int (req)
+  node_count: int (req)
+  run_count: int (req)
+  dify_workflow_id: str128
+  owner_id: int
+  status: str16 (req)
+### skill_flow_nodes
+  id: int (req)
+  flow_id: int (req)
+  node_key: str64 (req)
+  node_type: str32 (req)
+  name: str128
+  skill_id: int
+  skill_code: str64
+  sort_order: int (req)
+  position_x: float
+  position_y: float
+  params_json: JSON
+  condition_json: JSON
+  next_nodes: JSON
+  retry_policy: JSON
+### skill_flow_runs
+  id: int (req)
+  run_no: str64 (req)
+  flow_id: int (req)
+  flow_name: str128
+  status: str16 (req)
+  trigger_type: str16 (req)
+  input_json: JSON
+  output_json: JSON
+  node_results: JSON
+  error_message: str
+  step_count: int (req)
+  duration_ms: int
+  started_at: dt
+  finished_at: dt
+  operator_id: int
+### prompt_templates
+  id: int (req)
+  code: str64 (req)
+  name: str128 (req)
+  scene: str32 (req)
+  agent_type: str32
+  content: str (req)
+  variables: JSON
+  model_name: str64
+  temperature: float (req)
+  max_tokens: int (req)
+  version: str16 (req)
+  is_active: bool (req)
+  is_system: bool (req)
+  usage_count: int (req)
+  avg_latency_ms: float
+  avg_rating: float
+  ab_group: str16
+  dify_prompt_id: str128
+  description: str
+  status: str16 (req)
+### model_configs
+  id: int (req)
+  code: str64 (req)
+  name: str128 (req)
+  provider: str32 (req)
+  model_name: str64 (req)
+  base_url: str255
+  api_key_masked: str255
+  api_key_env: str64
+  model_type: str16 (req)
+  capability: str32
+  temperature: float (req)
+  max_tokens: int (req)
+  context_window: int
+  timeout_seconds: int (req)
+  max_retries: int (req)
+  fallback_code: str64
+  weight: int (req)
+  priority: int (req)
+  input_price: float
+  output_price: float
+  call_count: int (req)
+  fail_count: int (req)
+  avg_latency_ms: float
+  is_default: bool (req)
+  is_available: bool (req)
+  extra_json: JSON
+  status: str16 (req)
+### ai_call_logs
+  id: int (req)
+  call_type: str32 (req)
+  scene: str64
+  provider: str32
+  model_name: str64
+  prompt_template_id: int
+  agent_run_id: int
+  session_id: int
+  user_id: int
+  request_json: JSON
+  response_text: str
+  prompt_tokens: int (req)
+  completion_tokens: int (req)
+  total_tokens: int (req)
+  latency_ms: int
+  cost: float
+  status: str16 (req)
+  error_code: str64
+  error_message: str
+  retry_index: int (req)
+  is_fallback: bool (req)
+  trace_id: str64
+  ip_address: str64
+### dify_apps
+  id: int (req)
+  code: str64 (req)
+  name: str128 (req)
+  app_type: str32 (req)
+  mode: str16 (req)
+  description: str
+  dify_app_id: str128
+  api_key_masked: str128
+  api_endpoint: str255
+  model_config_id: int
+  prompt_template_id: int
+  kb_ids: JSON
+  agent_type: str32
+  icon: str64
+  is_published: bool (req)
+  publish_version: str16
+  call_count: int (req)
+  success_rate: float
+  avg_latency_ms: float
+  last_call_at: dt
+  config_json: JSON
+  status: str16 (req)
+### dify_kb_bindings
+  id: int (req)
+  app_id: int
+  kb_id: int (req)
+  kb_name: str128
+  dify_kb_id: str128 (req)
+  dify_dataset_name: str128
+  milvus_collection: str128
+  embedding_model: str64
+  sync_status: str16 (req)
+  last_sync_at: dt
+  doc_count: int (req)
+  config_json: JSON
+### operation_logs
+  id: int (req)
+  trace_id: str64
+  user_id: int
+  user_name: str64
+  real_name: str64
+  dept_id: int
+  module: str64 (req)
+  action: str64 (req)
+  operation: str255
+  method: str8
+  path: str255
+  query_params: JSON
+  request_body: JSON
+  response_code: int
+  http_status: int
+  ip_address: str64
+  user_agent: str255
+  duration_ms: int
+  success: bool (req)
+  error_message: str
+### audit_logs
+  id: int (req)
+  audit_no: str64
+  operator_id: int
+  operator_name: str64
+  action: str32 (req)
+  entity_type: str64
+  entity_id: int
+  entity_name: str255
+  module: str64
+  before_json: JSON
+  after_json: JSON
+  diff_json: JSON
+  reason: str500
+  ip_address: str64
+  risk_level: str16 (req)
+  success: bool (req)
+  trace_id: str64
+### login_logs
+  id: int (req)
+  user_id: int
+  username: str64
+  login_type: str16 (req)
+  success: bool (req)
+  fail_reason: str255
+  ip_address: str64
+  ip_location: str128
+  user_agent: str255
+  device: str32
+  login_at: dt
+### notifications
+  id: int (req)
+  user_id: int
+  receiver_name: str64
+  dept_id: int
+  notify_type: str32 (req)
+  level: str16 (req)
+  title: str255 (req)
+  content: str
+  biz_type: str32
+  biz_id: int
+  action_url: str255
+  channel: str32 (req)
+  is_read: bool (req)
+  read_at: dt
+  is_sent: bool (req)
+  sent_at: dt
+  sender_id: int
+  expire_at: dt
+### export_jobs
+  id: int (req)
+  job_no: str64 (req)
+  name: str255 (req)
+  export_type: str16 (req)
+  biz_type: str32 (req)
+  query_json: JSON
+  columns_json: JSON
+  template_id: int
+  status: str16 (req)
+  progress: int (req)
+  row_count: int (req)
+  file_name: str255
+  file_path: str500
+  file_size: int (req)
+  download_url: str500
+  download_count: int (req)
+  error_message: str
+  started_at: dt
+  finished_at: dt
+  expire_at: dt
+  user_id: int
+  user_name: str64
+  ai_summary: str
+### system_configs
+  id: int (req)
+  config_key: str128 (req)
+  config_value: str
+  value_type: str16 (req)
+  config_group: str32 (req)
+  name: str128 (req)
+  description: str500
+  default_value: str
+  options_json: JSON
+  is_builtin: bool (req)
+  is_public: bool (req)
+  is_secret: bool (req)
+  sort_order: int (req)
+  status: str16 (req)
+### report_templates
+  id: int (req)
+  code: str64 (req)
+  name: str128 (req)
+  template_type: str32 (req)
+  description: str
+  sections_json: JSON
+  ai_prompt: str
+  doc_template_path: str500
+  output_format: str16 (req)
+  use_count: int (req)
+  is_builtin: bool (req)
+  status: str16 (req)
+### dim_department
+  id: int (req)
+  dept_key: str64 (req)
+  dept_code: str64
+  dept_name: str128 (req)
+  parent_key: str64
+  parent_name: str128
+  level: int (req)
+  dept_type: str32
+  leader_name: str64
+  headcount: int (req)
+  location: str128
+  cost_center: str64
+  version: int (req)
+  is_current: bool (req)
+  valid_from: date
+  valid_to: date
+### dim_position
+  id: int (req)
+  position_key: str64 (req)
+  position_code: str64
+  position_name: str128 (req)
+  dept_key: str64
+  dept_name: str128
+  job_family: str64
+  job_category: str64
+  level_min: str8
+  level_max: str8
+  is_key_position: bool (req)
+  version: int (req)
+  is_current: bool (req)
+  valid_from: date
+  valid_to: date
+### dim_employee
+  id: int (req)
+  employee_key: str64 (req)
+  employee_id: int
+  employee_name: str64
+  gender: str8
+  age_group: str16
+  education: str32
+  level: str8
+  dept_key: str64
+  dept_name: str128
+  position_key: str64
+  position_name: str128
+  job_family: str64
+  performance: str8
+  potential: str16
+  company_years: float
+  is_key_talent: bool (req)
+  skills_snapshot: JSON
+  stat_month: str7 (req)
+  stat_date: date
+### dim_date
+  id: int (req)
+  date_key: int (req)
+  full_date: date
+  stat_year: int
+  stat_quarter: int
+  stat_month: str7
+  stat_month_num: int
+  stat_week: int
+  day_of_week: int
+  is_workday: bool (req)
+  year_month_label: str16
+### fact_talent_metric
+  id: int (req)
+  stat_month: str7 (req)
+  stat_date: date
+  dept_key: str64
+  dept_name: str128
+  metric_scope: str32 (req)
+  metric_type: str32 (req)
+  headcount: int (req)
+  in_count: int (req)
+  out_count: int (req)
+  net_growth: int (req)
+  turnover_rate: float
+  avg_age: float
+  avg_company_years: float
+  bachelor_ratio: float
+  master_ratio: float
+  key_talent_count: int (req)
+  high_potential_count: int (req)
+  promotion_count: int (req)
+  female_ratio: float
+  avg_performance_score: float
+  metric_value: float
+  extra_json: JSON
+  data_source: str32 (req)
+### fact_assessment_score
+  id: int (req)
+  stat_month: str7 (req)
+  stat_date: date
+  task_id: int
+  assessment_id: int
+  assessment_name: str128
+  assessment_category: str32
+  employee_key: str64
+  employee_id: int
+  employee_name: str64
+  dept_key: str64
+  dept_name: str128
+  position_name: str128
+  level: str8
+  total_score: float (req)
+  full_score: float (req)
+  score_rate: float
+  grade: str8
+  is_passed: bool (req)
+  rank: int
+  dimension_scores: JSON
+  duration_minutes: float
+### fact_learning_progress
+  id: int (req)
+  stat_month: str7 (req)
+  stat_date: date
+  employee_key: str64
+  employee_id: int
+  employee_name: str64
+  dept_key: str64
+  dept_name: str128
+  course_id: int
+  course_title: str128
+  course_category: str32
+  plan_id: int
+  learned_minutes: int (req)
+  required_minutes: int (req)
+  progress: int (req)
+  is_completed: bool (req)
+  exam_score: float
+  is_passed: bool
+  complete_rate: float
+  learner_count: int (req)
+  completed_count: int (req)
+### fact_talent_flow
+  id: int (req)
+  stat_month: str7 (req)
+  stat_date: date
+  flow_type: str16 (req)
+  employee_key: str64
+  employee_id: int
+  employee_name: str64
+  level: str8
+  gender: str8
+  education: str32
+  dept_key: str64
+  dept_name: str128
+  from_dept_key: str64
+  from_dept_name: str128
+  to_dept_key: str64
+  to_dept_name: str128
+  position_name: str128
+  flow_count: int (req)
+  is_key_talent: bool (req)
+  is_regretted: bool (req)
+  reason: str255
+  turn_over_years: float
+  performance: str8
+  source: str32 (req)
+### fact_recruit_funnel
+  id: int (req)
+  stat_month: str7 (req)
+  stat_date: date
+  requirement_key: str64 (req)
+  requirement_title: str128
+  dept_key: str64
+  dept_name: str128
+  headcount: int (req)
+  applied_count: int (req)
+  matched_count: int (req)
+  interviewed_count: int (req)
+  offered_count: int (req)
+  hired_count: int (req)
+  avg_match_score: float
+  avg_days_to_fill: float
+  conversion_rate: float
+### agg_kpi_daily
+  id: int (req)
+  stat_date: date (req)
+  stat_month: str7
+  kpi_code: str64 (req)
+  kpi_name: str128 (req)
+  kpi_group: str32
+  kpi_value: float (req)
+  unit: str16
+  compare_value: float
+  change_rate: float
+  trend_json: JSON
+  is_alert: bool (req)
+  alert_message: str255

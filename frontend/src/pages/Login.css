@@ -1,0 +1,285 @@
+/* 登录页：左侧品牌色域 + 右侧登录卡片（整页，不在 Shell 内） */
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  min-height: 100%;
+  background: var(--surface);
+}
+
+/* ---------- 左：品牌叙事 ---------- */
+.login__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 48px 56px;
+  background: var(--text);
+  color: var(--surface);
+}
+
+.login__mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login__mark-svg {
+  width: 34px;
+  height: 34px;
+  color: var(--chart-1);
+}
+
+.login__wordmark {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.login__wordmark-sub {
+  font-size: 12px;
+  color: var(--control);
+  line-height: 1.4;
+}
+
+.login__claim {
+  margin-top: auto;
+  max-width: 460px;
+}
+
+.login__headline {
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.login__lede {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--control);
+  max-width: 30em;
+}
+
+/* 模块清单：安静的发丝线列表，不做编号卡片网格（那是落地页的卖法） */
+.login__caps {
+  display: flex;
+  flex-direction: column;
+  max-width: 460px;
+}
+
+.login__cap {
+  display: flex;
+  gap: 12px;
+  padding: 13px 2px;
+  border-top: 1px solid var(--muted);
+}
+
+.login__cap:last-child {
+  border-bottom: 1px solid var(--muted);
+}
+
+.login__cap-title {
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.login__cap-text {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--control);
+}
+
+.login__foot {
+  margin-top: auto;
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 右：登录卡片 ---------- */
+.login__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+}
+
+.login__card {
+  width: 100%;
+  max-width: 376px;
+}
+
+.login__title {
+  font-size: var(--fs-title);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.login__sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.login__form .input {
+  height: 36px;
+}
+
+.login__submit {
+  height: 36px;
+  margin-top: 4px;
+  justify-content: center;
+  font-size: 13.5px;
+}
+
+.login__error {
+  font-size: 12.5px;
+  background: var(--pill-negative-bg);
+  color: var(--pill-negative-ink);
+  border-radius: var(--radius-control);
+  padding: 8px 10px;
+  line-height: 1.5;
+}
+
+/* ---------- 演示账号 ---------- */
+.login__demo {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.login__demo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-small);
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.login__demo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.login__demo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.login__demo-item:hover {
+  background: var(--raised);
+}
+
+.login__demo-item--filled {
+  background: var(--raised);
+  border-color: var(--border);
+}
+
+.login__demo-user {
+  font-size: 12px;
+  width: 68px;
+}
+
+.login__demo-pwd {
+  font-size: 12px;
+  color: var(--muted);
+  flex: 1;
+}
+
+.login__demo-role {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.login__legal {
+  margin-top: 24px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.login__aux {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.login__aux-link {
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.login__aux-link:hover {
+  border-bottom-color: var(--text);
+}
+
+.login__aux-link--muted {
+  color: var(--muted);
+}
+
+.login__aux-link--muted:hover {
+  border-bottom-color: var(--muted);
+}
+
+.login__aux-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--border);
+}
+
+@media (max-width: 960px) {
+  .login {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .login__brand {
+    gap: 28px;
+    padding: 28px 24px 32px;
+  }
+  .login__claim {
+    margin-top: 8px;
+  }
+  .login__headline {
+    font-size: 23px;
+  }
+  .login__foot {
+    margin-top: 8px;
+  }
+  .login__panel {
+    padding: 32px 24px 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  .login__demo-role {
+    display: none;
+  }
+}

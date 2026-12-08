@@ -1,0 +1,49 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+.pydeps/
+.pydeps-ai/
+.pydeps.bak/
+
+# 数据（运行时生成）
+data/
+*.db
+*.db-*
+
+# 日志
+logs/
+*.log
+
+# 环境变量（绝不打进镜像）
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 测试
+tests/
+test_*.py
+*_test.py
+
+# Git
+.git/
+.gitignore
+
+# 文档
+*.md
+docs/
+交付文档/

@@ -1,0 +1,32 @@
+# -*- coding: utf-8 -*-
+# 企业级 AI 数字化人才平台 —— 后端依赖清单（已锁定到本仓库验证过的版本）
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+# SQLAlchemy 2.1 移除了 sqlite+aiosqlite 作为合法 URL scheme，
+# 未配置外部数据库时会启动失败；锁回 2.0.x 保留 SQLite 回退能力。
+sqlalchemy[asyncio]==2.0.36
+aiosqlite==0.22.1
+alembic==1.18.4
+httpx==0.29.0
+python-jose[cryptography]==3.5.0
+python-multipart==0.0.34
+sse-starlette==3.7.1
+pydantic==2.14.4
+pydantic-settings==2.16.4
+numpy==2.5.5
+pandas==3.1.2
+python-docx==1.2.0
+openpyxl==3.1.5
+# —— 需求强制技术栈：Agent 编排 + 文档解析 ——
+langgraph==1.2.25
+langchain==1.5.2
+langchain-core==1.8.5
+langchain-community==0.4.2
+langchain-text-splitters==1.2.0
+pypdf==7.2.0
+docx2txt==0.9
+# —— 生产环境（可选，不进默认安装）——
+# pymysql>=1.1.0            # MySQL 业务库
+# asyncpg>=0.29.0           # PgSQL 分析库
+# redis>=5.0.0              # Redis 缓存/记忆/限流/队列
+# pymilvus>=2.4.0           # Milvus 向量库

@@ -1,0 +1,76 @@
+# -*- coding: utf-8 -*-
+# 智才 · AI 数字化人才平台 —— 生产编排
+# 用法：
+#   1. cp .env.example .env  并填入 SECRET_KEY
+#   2. docker compose up -d --build
+#   3. 访问 http://localhost/ （前端 80），后端健康检查 /health
+name: ai-talent-platform
+
+services:
+  # ---------------- 后端 FastAPI ----------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: zhicai-backend:latest
+    container_name: ai-talent-backend
+    restart: unless-stopped
+    environment:
+      ENV: prod
+      DEBUG: "false"
+      HOST: 0.0.0.0
+      PORT: 8000
+      # 从 .env 读取敏感配置（不写进 compose）
+      SECRET_KEY: ${SECRET_KEY:?请在 .env 设置 SECRET_KEY（≥32 位强随机）}
+      # 全部从 .env 读取；缺省值保证「不配置也能跑」。
+      # 没有外部数据库时由 deploy.sh 自动补 ALLOW_SQLITE_IN_PROD=true。
+      ALLOW_SQLITE_IN_PROD: ${ALLOW_SQLITE_IN_PROD:-false}
+      DATABASE_URL_MAIN: ${DATABASE_URL_MAIN:-}
+      DATABASE_URL_ANALYTICS: ${DATABASE_URL_ANALYTICS:-}
+      REDIS_URL: ${REDIS_URL:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-local}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-local}
+      # 从 .env 读取；deploy.sh 会把不合法的 * 纠正为本机地址。
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost}
+      SEED_ENABLED: ${SEED_ENABLED:-false}
+      ALLOW_SEED_IN_PROD: ${ALLOW_SEED_IN_PROD:-false}
+      UVICORN_WORKERS: ${UVICORN_WORKERS:-2}
+    volumes:
+      - backend-data:/app/data
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - talent-net
+
+  # ---------------- 前端 Nginx ----------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: zhicai-frontend:latest
+    container_name: ai-talent-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - talent-net
+
+volumes:
+  backend-data:
+    driver: local
+
+networks:
+  talent-net:
+    driver: bridge

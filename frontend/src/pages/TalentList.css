@@ -1,0 +1,229 @@
+/* 人才档案列表：筛选行 + 无斑马纹表格 / 移动端卡片 */
+.talent-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.talent-filters__search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.talent-filters__input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 320px;
+  max-width: 100%;
+}
+
+.talent-filters__input svg {
+  position: absolute;
+  left: 10px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.talent-filters__input .input {
+  width: 100%;
+  padding-left: 32px;
+}
+
+.talent-filters__nl {
+  width: 520px;
+  max-width: 100%;
+}
+
+.talent-filters__mode {
+  flex: none;
+}
+
+.talent-filters__selects {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.talent-filters__selects .select {
+  min-width: 108px;
+}
+
+.talent-filters__reset {
+  margin-left: 4px;
+}
+
+/* ---------- 结果容器 ---------- */
+.talent-results {
+  border-top: 1px solid var(--rule);
+}
+
+.talent-results__loading {
+  padding: 16px 0;
+}
+
+.talent-results__empty {
+  padding: 8px 0;
+}
+
+.talent-results__error {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 520px;
+  margin: 8px 0;
+}
+
+.talent-results__error-title {
+  font-size: var(--fs-section);
+  font-weight: 500;
+}
+
+.talent-results__error-text {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+/* ---------- 表格 ---------- */
+.talent-table-wrap {
+  overflow-x: auto;
+}
+
+.talent-table {
+  min-width: 980px;
+}
+
+.talent-table thead th {
+  padding-top: 10px;
+}
+
+.talent-table__row {
+  cursor: pointer;
+}
+
+.talent-table__row td {
+  white-space: nowrap;
+}
+
+/* ---------- 移动端卡片 ---------- */
+.talent-cards {
+  display: none;
+  flex-direction: column;
+}
+
+.talent-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.talent-card:hover {
+  background: var(--raised);
+}
+
+.talent-card__top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.talent-card__name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.talent-card__no {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.talent-card__score {
+  margin-left: auto;
+  font-size: 14px;
+}
+
+.talent-card__meta {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.talent-card__tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+/* ---------- 分页 ---------- */
+.talent-pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  margin-top: 4px;
+  border-top: 1px solid var(--rule);
+}
+
+.talent-pager__info {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.talent-pager__actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.talent-pager__page {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  min-width: 40px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .talent-table-wrap {
+    display: none;
+  }
+  .talent-cards {
+    display: flex;
+  }
+  .talent-filters__input,
+  .talent-filters__nl {
+    width: 100%;
+  }
+  .talent-filters__selects .select {
+    flex: 1 1 44%;
+    min-width: 0;
+  }
+  .talent-pager {
+    flex-wrap: wrap;
+  }
+  .talent-pager__actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+}

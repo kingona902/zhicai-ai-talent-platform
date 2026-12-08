@@ -1,0 +1,197 @@
+/* 平台总览：风险待办列表 + 主图区网格 */
+.dashboard__main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.dashboard__sub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+/* ---------- 风险与待办 ---------- */
+.alert-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.alert-row {
+  border-top: 1px solid var(--rule);
+}
+
+.alert-row:first-child {
+  border-top: 0;
+}
+
+.alert-row__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.alert-row__main:hover {
+  background: var(--raised);
+}
+
+.alert-row__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.alert-row__body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.alert-row__title {
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex: none;
+}
+
+.alert-row__detail {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alert-row__action {
+  flex: none;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+
+.alert-row__action--negative {
+  color: var(--negative);
+  text-decoration-color: var(--negative);
+}
+
+.alert-row__action--warning {
+  color: var(--warning);
+  text-decoration-color: var(--warning);
+}
+
+.alert-row__action--info {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.dashboard__alerts-empty {
+  padding: 8px 16px 16px;
+}
+
+/* ---------- 最近 AI 运行 ---------- */
+.dashboard__runs {
+  margin-top: 4px;
+}
+
+.dashboard__runs thead th:first-child,
+.dashboard__runs tbody td:first-child {
+  padding-left: 16px;
+}
+
+.dashboard__runs thead th:last-child,
+.dashboard__runs tbody td:last-child {
+  padding-right: 16px;
+}
+
+.dashboard__run-row {
+  cursor: pointer;
+}
+
+.dashboard__runs-pad {
+  padding: 4px 16px 16px;
+}
+
+.dashboard__inline-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--pill-negative-ink);
+  background: var(--pill-negative-bg);
+  border-radius: var(--radius-control);
+  padding: 8px 10px;
+}
+
+.dashboard__inline-error .link-btn {
+  color: var(--pill-negative-ink);
+  text-decoration: underline;
+  margin-left: auto;
+}
+
+/* ---------- 整页错误 ---------- */
+.dashboard__error {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 560px;
+}
+
+.dashboard__error-title {
+  font-size: var(--fs-section);
+  font-weight: 500;
+}
+
+.dashboard__error-text {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 1180px) {
+  .dashboard__main-grid,
+  .dashboard__sub-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .alert-row__main {
+    height: auto;
+    min-height: 44px;
+    padding: 10px 0;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .alert-row__body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .alert-row__detail {
+    white-space: normal;
+  }
+  .alert-row__dot {
+    margin-top: 6px;
+  }
+  .alert-row__action {
+    margin-left: 18px;
+  }
+}

@@ -1,0 +1,64 @@
+# ---------- 环境与密钥 ----------
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ---------- 数据（不可入库）----------
+backend/data/
+backend/data/uploads/
+backend/data/exports/
+backend/data/logs/
+backend/data/*.db
+backend/data/*.db-*
+backend/data/*.json
+backend/data/seed_docs/
+
+# ---------- 依赖（体积大，靠 requirements.txt / package-lock 重建）----------
+backend/.pydeps/
+backend/.pydeps-ai/
+backend/.pydeps.bak/
+backend/_uvicorn*.log
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+
+# ---------- 前端构建产物 ----------
+frontend/dist/
+
+# ---------- 日志 ----------
+*.log
+logs/
+
+# ---------- 临时 / 系统 ----------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.edge-profile*/
+.npm-cache/
+.tmp_pip/
+_wheels/
+_taste-skill/
+_research/
+
+# ---------- 审计临时产物 ----------
+_audit/
+
+# ---------- 真实简历与个人信息（绝不入库）----------
+# 测试用的真实简历、解析产物、匹配结果都在这里，含姓名/手机/邮箱。
+交付文档/03_测试/01_用例/测试resume/
+**/MinerU_markdown_*.md
+**/测试resume/
+*.xlsx
+
+# CI / push tokens (never commit)
+.deploy_key
+push-to-github.ps1
+*.pat
+*.token
+.deploy.lock
+.last_deployed_sha

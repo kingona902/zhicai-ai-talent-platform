@@ -1,0 +1,555 @@
+/* 简历智能解析：左投递右结果 */
+.import {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+.import__left,
+.import__right {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px;
+}
+
+.import__right {
+  position: sticky;
+  top: 0;
+}
+
+/* ---------- 投递区 ---------- */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 20px;
+  border: 1px dashed var(--control);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.dropzone:hover {
+  background: var(--raised);
+}
+
+.dropzone--active {
+  border-color: var(--accent);
+  background: var(--raised);
+}
+
+.dropzone__title {
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.dropzone__hint {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.import__file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.import__file svg {
+  flex: none;
+}
+
+.import__file-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  color: var(--text);
+}
+
+.import__paste {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.import__paste-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.import__textarea {
+  min-height: 220px;
+  font-size: 13px;
+}
+
+.import__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.import__actions .btn {
+  margin-left: auto;
+}
+
+/* ---------- 分步进度 ---------- */
+.import__steps {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.import__steps-label {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.step-row__index {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.step-row__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.step-row__state {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.step-row--done .step-row__index {
+  border-color: var(--positive);
+  color: var(--positive);
+}
+
+.step-row--done .step-row__name {
+  color: var(--text);
+}
+
+.step-row--active .step-row__index {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.step-row--active .step-row__name {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.step-row--active .step-row__state {
+  color: var(--accent);
+}
+
+/* ---------- 提示 ---------- */
+.import__error {
+  margin-top: 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  background: var(--pill-negative-bg);
+  color: var(--pill-negative-ink);
+  border-radius: var(--radius-control);
+  padding: 8px 10px;
+}
+
+.import__ok {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  background: var(--pill-positive-bg);
+  color: var(--pill-positive-ink);
+  border-radius: var(--radius-control);
+  padding: 8px 10px;
+}
+
+/* 提示级警告（字段缺失等，不阻断入库） */
+.import__warn {
+  font-size: 12.5px;
+  line-height: 1.6;
+  background: var(--pill-warning-bg, var(--pill-neutral-bg, rgba(0, 0, 0, 0.04)));
+  color: var(--pill-warning-ink, var(--text-secondary, #555));
+  border-radius: var(--radius-control);
+  padding: 8px 10px;
+}
+
+/* ---------- 右侧结果 ---------- */
+.import__right-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 14px;
+}
+
+.import__right-head > div:first-child {
+  min-width: 0;
+}
+
+.import__right-head .btn {
+  margin-left: auto;
+}
+
+.import__right-body {
+  min-height: 200px;
+}
+
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.kv {
+  background: var(--surface);
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.kv__key {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.kv__value {
+  margin-top: 4px;
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kv__value--empty {
+  color: var(--muted);
+}
+
+.import__section {
+  margin-top: 18px;
+}
+
+.import__section-label {
+  display: flex;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.import__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- 查重 ---------- */
+.import__dup-clear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--positive);
+}
+
+.import__dup-warn {
+  font-size: 12.5px;
+  line-height: 1.6;
+  background: var(--pill-warning-bg);
+  color: var(--pill-warning-ink);
+  border-radius: var(--radius-control);
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.dup-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dup-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  border-top: 1px solid var(--rule);
+  font-size: 12.5px;
+}
+
+.dup-row:first-child {
+  border-top: 0;
+}
+
+.dup-row__name {
+  font-weight: 500;
+}
+
+.dup-row__no {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.dup-row__score {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+/* ---------- 确认入库 ---------- */
+.import__confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 1180px) {
+  .import {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .import__right {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .kv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .import__textarea {
+    min-height: 160px;
+  }
+}
+
+/* ---------- 定岗（入库时部门 / 岗位 / 职级） ---------- */
+.import__assign {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .import__assign {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 模式切换（单份解析 / 批量导入） ---------- */
+.import__mode {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: var(--gap);
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 6px 16px;
+  border-radius: calc(var(--radius-control) - 2px);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.mode-btn:hover {
+  color: var(--text);
+}
+
+.mode-btn--active {
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- 批量：文件列表 ---------- */
+.import__batchfiles {
+  margin-top: 16px;
+}
+
+.batchfiles {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.batchfile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.batchfile svg {
+  color: var(--muted);
+  flex: none;
+}
+
+.batchfile__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 批量：结果汇总与逐份行 ---------- */
+.import__batchsum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  font-size: 13px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  margin-bottom: 12px;
+}
+
+.batchsum__item--ok b {
+  color: var(--pill-positive-ink);
+}
+
+.batchsum__item--dup b {
+  color: var(--pill-warning-ink, #8a6d1f);
+}
+
+.batchsum__item--fail b {
+  color: var(--pill-negative-ink);
+}
+
+.batchlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.batchrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.batchrow__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.batchrow--success .batchrow__icon {
+  background: var(--pill-positive-bg);
+  color: var(--pill-positive-ink);
+}
+
+.batchrow--duplicate .batchrow__icon {
+  background: var(--pill-warning-bg, rgba(0, 0, 0, 0.06));
+  color: var(--pill-warning-ink, #8a6d1f);
+}
+
+.batchrow--failed .batchrow__icon {
+  background: var(--pill-negative-bg);
+  color: var(--pill-negative-ink);
+}
+
+.batchrow__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.batchrow__name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.batchrow__msg {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+/* 批量模式的说明条（不定岗等） */
+.import__batchnote {
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  background: var(--raised);
+  border-radius: var(--radius-control);
+  padding: 8px 10px;
+}
